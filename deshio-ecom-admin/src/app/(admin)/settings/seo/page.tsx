@@ -29,6 +29,7 @@ export default function SeoSettingsPage() {
   const [twitterHandle, setTwitterHandle] = useState("@deshio_official");
   const [googleSiteVerification, setGoogleSiteVerification] = useState("");
   const [bingSiteVerification, setBingSiteVerification] = useState("");
+  const [facebookDomainVerification, setFacebookDomainVerification] = useState("");
   const [indexSite, setIndexSite] = useState(true);
   const [contactEmail, setContactEmail] = useState("");
   const [contactPhone, setContactPhone] = useState("");
@@ -36,6 +37,7 @@ export default function SeoSettingsPage() {
   const [socialInstagram, setSocialInstagram] = useState("");
   const [socialYoutube, setSocialYoutube] = useState("");
   const [socialPinterest, setSocialPinterest] = useState("");
+  const [extraSocials, setExtraSocials] = useState<Record<string, string>>({});
   const [socialWhatsapp, setSocialWhatsapp] = useState("");
   const [socialMessenger, setSocialMessenger] = useState("");
 
@@ -58,6 +60,7 @@ export default function SeoSettingsPage() {
       setTwitterHandle(settings.twitterHandle || "@deshio_official");
       setGoogleSiteVerification(settings.googleSiteVerification || "");
       setBingSiteVerification(settings.bingSiteVerification || "");
+      setFacebookDomainVerification(settings.facebookDomainVerification || "");
       setIndexSite(settings.indexSite !== undefined ? settings.indexSite : true);
       setContactEmail(settings.contactEmail || "care@deshio.com");
       setContactPhone(settings.contactPhone || "+880 1700-000000");
@@ -65,6 +68,13 @@ export default function SeoSettingsPage() {
       setSocialInstagram(settings.socialLinks?.instagram || "");
       setSocialYoutube(settings.socialLinks?.youtube || "");
       setSocialPinterest(settings.socialLinks?.pinterest || "");
+      setExtraSocials({
+        x: settings.socialLinks?.x || "",
+        linkedin: settings.socialLinks?.linkedin || "",
+        tiktok: settings.socialLinks?.tiktok || "",
+        telegram: settings.socialLinks?.telegram || "",
+        threads: settings.socialLinks?.threads || "",
+      });
       setSocialWhatsapp(
         settings.whatsappSupport || settings.socialLinks?.whatsapp || ""
       );
@@ -90,6 +100,7 @@ export default function SeoSettingsPage() {
         twitterHandle,
         googleSiteVerification,
         bingSiteVerification,
+        facebookDomainVerification,
         indexSite,
         contactEmail,
         contactPhone,
@@ -100,6 +111,7 @@ export default function SeoSettingsPage() {
           instagram: socialInstagram,
           youtube: socialYoutube,
           pinterest: socialPinterest,
+          ...extraSocials,
           whatsapp: socialWhatsapp,
           messenger: socialMessenger,
         },
@@ -358,6 +370,25 @@ export default function SeoSettingsPage() {
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-brand-500 font-mono text-xs"
               />
             </div>
+            <div className="md:col-span-2">
+              <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                Facebook / Meta Domain Verification Tag
+              </label>
+              <input
+                type="text"
+                value={facebookDomainVerification}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const match = val.match(/content=["']([^"']+)["']/i);
+                  setFacebookDomainVerification(match ? match[1].trim() : val);
+                }}
+                placeholder='e.g. abcdefg123456 or paste full <meta name="facebook-domain-verification" content="abcdefg" />'
+                className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-brand-500 font-mono text-xs"
+              />
+              <p className="text-[11px] text-gray-400 mt-1">
+                Inserts &lt;meta name=&quot;facebook-domain-verification&quot; content=&quot;...&quot; /&gt; in &lt;head&gt;. You can paste either the content token or the full meta tag.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -462,7 +493,7 @@ export default function SeoSettingsPage() {
                 type="url"
                 value={socialFacebook}
                 onChange={(e) => setSocialFacebook(e.target.value)}
-                placeholder="https://facebook.com/deshio"
+                placeholder="https://facebook.com/yourbrand"
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-brand-500"
               />
             </div>
@@ -475,7 +506,7 @@ export default function SeoSettingsPage() {
                 type="url"
                 value={socialInstagram}
                 onChange={(e) => setSocialInstagram(e.target.value)}
-                placeholder="https://instagram.com/deshio"
+                placeholder="https://instagram.com/yourbrand"
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-brand-500"
               />
             </div>
@@ -488,7 +519,7 @@ export default function SeoSettingsPage() {
                 type="url"
                 value={socialYoutube}
                 onChange={(e) => setSocialYoutube(e.target.value)}
-                placeholder="https://youtube.com/@deshio"
+                placeholder="https://youtube.com/@yourbrand"
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-brand-500"
               />
             </div>
@@ -501,10 +532,33 @@ export default function SeoSettingsPage() {
                 type="url"
                 value={socialPinterest}
                 onChange={(e) => setSocialPinterest(e.target.value)}
-                placeholder="https://pinterest.com/deshio"
+                placeholder="https://pinterest.com/yourbrand"
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-brand-500"
               />
             </div>
+
+            {[
+              { key: "x", label: "X (Twitter) URL", ph: "https://x.com/yourbrand" },
+              { key: "linkedin", label: "LinkedIn URL", ph: "https://linkedin.com/company/yourbrand" },
+              { key: "tiktok", label: "TikTok URL", ph: "https://tiktok.com/@yourbrand" },
+              { key: "telegram", label: "Telegram URL", ph: "https://t.me/yourbrand" },
+              { key: "threads", label: "Threads URL", ph: "https://threads.net/@yourbrand" },
+            ].map((s) => (
+              <div key={s.key}>
+                <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  {s.label}
+                </label>
+                <input
+                  type="url"
+                  value={extraSocials[s.key] || ""}
+                  onChange={(e) =>
+                    setExtraSocials((prev) => ({ ...prev, [s.key]: e.target.value }))
+                  }
+                  placeholder={s.ph}
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-brand-500"
+                />
+              </div>
+            ))}
 
             <div>
               <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">

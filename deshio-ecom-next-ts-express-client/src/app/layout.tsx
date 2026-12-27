@@ -1,29 +1,33 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { Poppins } from "next/font/google";
 import Providers from "@/providers/Providers";
 import FloatingSupport from "@/components/support/FloatingSupport";
+import TrackingScripts from "@/components/tracking/TrackingScripts";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, getTrackingConfig } from "@/lib/settings";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
 
-  const siteName = settings?.siteName || "Deshio";
+  const siteName = settings?.siteName || siteConfig.shortName;
   const siteTitle =
-    settings?.siteTitle || "Deshio — Timeless Elegance & Contemporary Fashion";
+    settings?.siteTitle || siteName;
   const titleTemplate = settings?.titleTemplate || `%s | ${siteName}`;
   const description =
     settings?.metaDescription ||
@@ -47,18 +51,25 @@ export async function generateMetadata(): Promise<Metadata> {
       "handloom cotton",
       "mens fashion dhaka",
       "womens kurti",
-      "deshio fashion",
     ],
-    icons: { icon: "/deshio_logo_icon.ico" },
+    icons: {
+      icon: settings?.faviconUrl || settings?.logoUrl || "/favicon.ico",
+      apple: settings?.faviconUrl || settings?.logoUrl || undefined,
+    },
     robots:
       settings?.indexSite === false
         ? { index: false, follow: false }
         : { index: true, follow: true },
     verification: {
       google: settings?.googleSiteVerification || undefined,
-      other: settings?.bingSiteVerification
-        ? { "msvalidate.01": settings.bingSiteVerification }
-        : undefined,
+      other: {
+        ...(settings?.bingSiteVerification
+          ? { "msvalidate.01": settings.bingSiteVerification }
+          : {}),
+        ...(settings?.facebookDomainVerification
+          ? { "facebook-domain-verification": settings.facebookDomainVerification }
+          : {}),
+      },
     },
     openGraph: {
       title: siteTitle,
@@ -73,7 +84,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: siteTitle,
       description,
       images: [ogImage],
-      creator: settings?.twitterHandle || "@deshio_official",
+      creator: settings?.twitterHandle || undefined,
     },
   };
 }
@@ -81,15 +92,27 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const settings = await getSiteSettings();
-  const siteName = settings?.siteName || "Deshio";
+  const [settings, trackingConfig] = await Promise.all([
+    getSiteSettings(),
+    getTrackingConfig(),
+  ]);
+  const siteName = settings?.siteName || siteConfig.shortName;
   const canonicalUrl = settings?.canonicalUrl || "https://deshio.com";
   const socialList = settings?.socialLinks
     ? Object.values(settings.socialLinks as Record<string, string>).filter(Boolean)
     : [];
 
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
+    <html lang="en" className={poppins.variable}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; window.__DESHIO_TRACKING_CONFIG__ = ${JSON.stringify(
+              trackingConfig ?? null
+            )};`,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased bg-white text-stone-900 selection:bg-stone-900 selection:text-white">
         <OrganizationJsonLd
           siteName={siteName}
@@ -99,6 +122,9 @@ export default async function RootLayout({
           contactPhone={settings?.contactPhone}
           socialLinks={socialList}
         />
+        <Suspense fallback={null}>
+          <TrackingScripts config={trackingConfig} />
+        </Suspense>
         <Providers>{children}</Providers>
         <FloatingSupport
           whatsapp={settings?.whatsappSupport || settings?.socialLinks?.whatsapp}

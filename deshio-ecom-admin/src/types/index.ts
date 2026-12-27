@@ -92,6 +92,7 @@ export interface OrderItem {
 
 export interface ShippingAddress {
   street?: string;
+  thana?: string;
   city?: string;
   country?: string;
   zip?: string;
@@ -274,6 +275,7 @@ export interface SiteSettings {
   twitterHandle: string;
   googleSiteVerification?: string;
   bingSiteVerification?: string;
+  facebookDomainVerification?: string;
   indexSite: boolean;
   contactEmail?: string;
   contactPhone?: string;
@@ -285,6 +287,10 @@ export interface SiteSettings {
     tiktok?: string;
     whatsapp?: string;
     messenger?: string;
+    x?: string;
+    linkedin?: string;
+    telegram?: string;
+    threads?: string;
   };
   whatsappSupport?: string;
   messengerSupport?: string;
@@ -292,6 +298,7 @@ export interface SiteSettings {
 
   // ── Branding & General ──
   logoUrl?: string;
+  faviconUrl?: string;
   tagline?: string;
   announcementText?: string;
   showAnnouncement?: boolean;

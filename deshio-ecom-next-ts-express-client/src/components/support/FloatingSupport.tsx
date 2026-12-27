@@ -94,7 +94,7 @@ export default function FloatingSupport({
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end"
+      className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-50 flex flex-col items-end"
       aria-label="Direct Customer Support"
     >
       {/* ── Social Action Options Popover ─────────────────────────────────── */}
@@ -186,9 +186,9 @@ export default function FloatingSupport({
               <MessageCircle className="w-5 h-5 text-amber-300" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-stone-900 animate-pulse" />
             </div>
-            <span className="text-xs font-semibold tracking-wide">
+            {/* <span className="text-xs font-semibold tracking-wide">
               Support
-            </span>
+            </span> */}
           </>
         )}
       </button>

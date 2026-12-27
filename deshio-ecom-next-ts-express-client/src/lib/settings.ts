@@ -4,6 +4,7 @@ export interface SiteSettingsData {
   siteName?: string;
   tagline?: string;
   logoUrl?: string;
+  faviconUrl?: string;
   announcementText?: string;
   showAnnouncement?: boolean;
   address?: string;
@@ -34,6 +35,10 @@ export interface SiteSettingsData {
     tiktok?: string;
     whatsapp?: string;
     messenger?: string;
+    x?: string;
+    linkedin?: string;
+    telegram?: string;
+    threads?: string;
   };
   whatsappSupport?: string;
   messengerSupport?: string;
@@ -47,7 +52,54 @@ export interface SiteSettingsData {
   twitterHandle?: string;
   googleSiteVerification?: string;
   bingSiteVerification?: string;
+  facebookDomainVerification?: string;
   indexSite?: boolean;
+}
+
+export type TrackingEventName =
+  | "PageView"
+  | "ViewItemList"
+  | "SelectItem"
+  | "ViewContent"
+  | "AddToWishlist"
+  | "AddToCart"
+  | "RemoveFromCart"
+  | "ViewCart"
+  | "InitiateCheckout"
+  | "AddShippingInfo"
+  | "AddPaymentInfo"
+  | "Purchase"
+  | "Search"
+  | "CompleteRegistration"
+  | "Login";
+
+export interface PublicTrackingConfig {
+  metaEnabled: boolean;
+  metaPixelId: string;
+  metaCapiEnabled: boolean;
+  gaEnabled: boolean;
+  gaMeasurementId: string;
+  gtmContainerId: string;
+  tiktokEnabled: boolean;
+  tiktokPixelId: string;
+  requireCookieConsent: boolean;
+  consentBannerText: string;
+  events: Partial<Record<TrackingEventName, boolean>>;
+}
+
+export async function getTrackingConfig(): Promise<PublicTrackingConfig | null> {
+  try {
+    const res = await fetch(`${API_BASE}/tracking/config`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const json = await res.json();
+      return json.data || null;
+    }
+  } catch {
+    // Fallback gracefully
+  }
+  return null;
 }
 
 export async function getSiteSettings(): Promise<SiteSettingsData | null> {
