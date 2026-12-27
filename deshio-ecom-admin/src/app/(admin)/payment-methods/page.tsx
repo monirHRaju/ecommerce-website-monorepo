@@ -295,7 +295,7 @@ export default function PaymentMethodsPage() {
                 <ImageUpload
                   value={qrImage || undefined}
                   onChange={(url) => setQrImage(url)}
-                  folder="deshio-admin/payment-qr"
+                  folder="payment-qr"
                   aspectRatio="square"
                   label="QR Code"
                 />

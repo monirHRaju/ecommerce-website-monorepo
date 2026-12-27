@@ -95,7 +95,7 @@ export default function ProfilePage() {
               <ImageUpload
                 value={avatarUrl || undefined}
                 onChange={handleAvatarChange}
-                folder="deshio-admin/avatars"
+                folder="avatars"
                 aspectRatio="square"
                 label="Profile Picture"
               />

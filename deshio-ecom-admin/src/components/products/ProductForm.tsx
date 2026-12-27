@@ -739,7 +739,7 @@ export default function ProductForm({ defaultValues, onSubmit, submitLabel }: Pr
                 <ImageUpload
                   value={watch(`images.${i}.url`)}
                   onChange={(url) => setValue(`images.${i}.url`, url, { shouldValidate: true })}
-                  folder="fashion-admin/products"
+                  folder="products"
                   aspectRatio="portrait"
                 />
                 {imageFields.length > 1 && (

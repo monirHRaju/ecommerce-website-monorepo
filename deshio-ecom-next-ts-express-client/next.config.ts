@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 3600,
     remotePatterns: [
+      ...(process.env.R2_PUBLIC_URL
+        ? [new URL("/**", process.env.R2_PUBLIC_URL)]
+        : []),
       { protocol: "https", hostname: "api.dicebear.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },

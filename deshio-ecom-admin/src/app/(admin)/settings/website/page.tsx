@@ -222,7 +222,7 @@ export default function WebsiteSettingsPage() {
               <ImageUpload
                 value={faviconUrl || undefined}
                 onChange={(url) => setFaviconUrl(url)}
-                folder="brand/favicon"
+                folder="brand"
                 aspectRatio="square"
                 label="Favicon (browser tab icon)"
               />

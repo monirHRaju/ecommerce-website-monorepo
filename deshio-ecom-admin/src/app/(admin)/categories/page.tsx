@@ -291,7 +291,7 @@ export default function CategoriesPage() {
               <ImageUpload
                 value={imagePreview || undefined}
                 onChange={(url) => setValue("image", url)}
-                folder="deshio-admin/categories"
+                folder="categories"
                 aspectRatio="wide"
                 label="Category Image"
               />

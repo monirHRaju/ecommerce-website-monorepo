@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 interface Props {
   value?: string; // current URL (shown as preview)
   onChange: (url: string) => void;
-  folder?: string; // cloudinary subfolder, default "deshio-admin"
+  folder: string;
   aspectRatio?: "square" | "wide" | "portrait"; // preview shape
   label?: string;
 }
@@ -14,7 +14,7 @@ interface Props {
 export default function ImageUpload({
   value,
   onChange,
-  folder = "deshio-admin",
+  folder,
   aspectRatio = "wide",
   label,
 }: Props) {
@@ -62,7 +62,7 @@ export default function ImageUpload({
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: { "image/*": [".jpg", ".jpeg", ".png", ".webp", ".gif"] },
+    accept: { "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"], "image/webp": [".webp"], "image/gif": [".gif"] },
     maxSize: 5 * 1024 * 1024, // 5 MB
     multiple: false,
     disabled: uploading,
@@ -149,7 +149,7 @@ export default function ImageUpload({
               <p className="text-xs font-medium">
                 {isDragActive ? "Drop to upload" : "Click or drag & drop"}
               </p>
-              <p className="text-xs mt-0.5">JPG, PNG, WebP — max 5 MB</p>
+              <p className="text-xs mt-0.5">JPG, PNG, WebP, GIF — max 5 MB</p>
             </div>
           </div>
         )}

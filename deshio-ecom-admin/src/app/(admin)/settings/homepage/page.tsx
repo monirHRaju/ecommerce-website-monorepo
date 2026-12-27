@@ -182,7 +182,7 @@ export default function HomepageSettingsPage() {
             <ImageUpload
               value={banner.image}
               onChange={(url) => setBanner({ ...banner, image: url })}
-              folder="fashion-admin/banners"
+              folder="banners"
               aspectRatio="wide"
             />
           </div>
@@ -193,7 +193,7 @@ export default function HomepageSettingsPage() {
             <ImageUpload
               value={banner.mobileImage}
               onChange={(url) => setBanner({ ...banner, mobileImage: url })}
-              folder="fashion-admin/banners"
+              folder="banners"
               aspectRatio="wide"
             />
           </div>
